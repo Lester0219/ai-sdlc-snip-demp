@@ -97,3 +97,25 @@ git add backend
 git commit -m "chore: bump backend submodule"
 git push origin main
 ```
+
+## Bundle branch
+
+The `bundle/` submodule (branch: **bundle**) is **generated output** — do not
+hand-edit it. Run `scripts/build-bundle.mjs` from the superproject root to
+regenerate:
+
+```bash
+# Assemble only (no remote push)
+node scripts/build-bundle.mjs
+
+# Assemble + push bundle branch + push main
+node scripts/build-bundle.mjs --push
+```
+
+The script:
+1. Updates `backend/`, `frontend/`, `cli/` to their remote branch tips.
+2. Runs `npm install && ng build` inside `frontend/`.
+3. Copies `server.js`, `cli.js`, and the Angular SPA build into `bundle/`.
+4. Writes `.env` (`PUBLIC_DIR=./public`), `package.json`, `Dockerfile`, `.dockerignore`, and `railway.json`.
+5. Commits the result inside `bundle/` and bumps the superproject pointer — both guarded as **no-ops** when nothing changed.
+
