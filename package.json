@@ -1,0 +1,12 @@
+{
+  "name": "snip-cli",
+  "version": "1.0.0",
+  "description": "Snip CLI — zero-dependency Node.js URL shortener client",
+  "bin": {
+    "snip": "./cli.js"
+  },
+  "scripts": {
+    "start": "node cli.js"
+  },
+  "license": "MIT"
+}
