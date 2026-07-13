@@ -1,0 +1,9 @@
+{
+  "name": "snip-bundle",
+  "version": "1.0.0",
+  "description": "Snip — bundled server + UI + CLI (generated — do not hand-edit)",
+  "scripts": {
+    "start": "bun server.js"
+  },
+  "license": "MIT"
+}
